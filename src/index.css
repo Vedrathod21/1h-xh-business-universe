@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Core */
+  --cd-black: #030509;
+  --cd-midnight: #080F1D;
+  --cd-surface: #101827;
+
+  /* Typography */
+  --cd-ivory: #F4F3EF;
+  --cd-muted: #929CAB;
+  --cd-silver: #D9E0E8;
+
+  /* Accents */
+  --cd-platinum: #AAB7C8;
+  --cd-gold: #C8A96B;
+  --cd-blue: #315D91;
+  --cd-violet: #6550A0;
+
+  /* Borders */
+  --cd-border: #252F3D;
+
+  /* Fonts */
+  --cd-heading: "Cormorant Garamond", Georgia, serif;
+  --cd-display: "Instrument Serif", Georgia, serif;
+  --cd-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --cd-nav: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --cd-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --cd-radius: 14px;
+  --cd-section-space: 120px;
+  --cd-container: 1440px;
+
+  /* Effects */
+  --cd-transition: 400ms ease;
+  --cd-shadow: 0 20px 60px rgba(0, 0, 0, 0.34);
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif-alt: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cd-black: #030509;
+  --color-cd-midnight: #080F1D;
+  --color-cd-surface: #101827;
+  --color-cd-ivory: #F4F3EF;
+  --color-cd-muted: #929CAB;
+  --color-cd-silver: #D9E0E8;
+  --color-cd-platinum: #AAB7C8;
+  --color-cd-gold: #C8A96B;
+  --color-cd-blue: #315D91;
+  --color-cd-violet: #6550A0;
+  --color-cd-border: #252F3D;
+}
+
+@layer base {
+  html {
+    font-family: var(--cd-body);
+    background-color: var(--cd-black);
+    color: var(--cd-ivory);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cd-black);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(49, 93, 145, 0.16), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 88% 12%, rgba(101, 80, 160, 0.08), transparent 60%),
+      linear-gradient(180deg, #030509 0%, #080F1D 52%, #030509 100%);
+    background-attachment: fixed;
+    color: var(--cd-ivory);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--cd-heading);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+}
+
+.font-serif-alt {
+  font-family: var(--cd-display);
+}
+
+.font-nav {
+  font-family: var(--cd-nav);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cloud Dynasty Midnight Glass surface */
+.cd-glass {
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.78) 0%, rgba(8, 15, 29, 0.88) 100%);
+  border: 1px solid rgba(170, 183, 200, 0.16);
+  border-radius: var(--cd-radius);
+  box-shadow: var(--cd-shadow);
+  transition: border-color var(--cd-transition), transform var(--cd-transition), box-shadow var(--cd-transition);
+}
+
+.cd-glass-hover:hover {
+  border-color: rgba(200, 169, 107, 0.42);
+  transform: translateY(-2px);
+}
+
+/* Metallic Gradient Outline Button with Light Sweep */
+.cd-btn-metal {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(170, 183, 200, 0.36);
+  background: linear-gradient(135deg, rgba(16, 24, 39, 0.92), rgba(8, 15, 29, 0.96));
+  color: var(--cd-ivory);
+  transition: border-color 350ms ease, box-shadow 350ms ease, color 350ms ease;
+}
+
+.cd-btn-metal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(200, 169, 107, 0.18) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cd-btn-metal:hover {
+  border-color: rgba(200, 169, 107, 0.78);
+  box-shadow: 0 0 24px rgba(200, 169, 107, 0.16);
+}
+
+.cd-btn-metal:hover::before {
+  transform: translateX(110%);
+}
+
+/* Dynasty Gold primary button */
+.cd-btn-gold {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #D8BE86 0%, #C8A96B 60%, #A98B50 100%);
+  color: #030509;
+  transition: filter 300ms ease, box-shadow 300ms ease;
+}
+
+.cd-btn-gold:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 0 28px rgba(200, 169, 107, 0.28);
+}
+
+/* Cloud Dynasty Emblem subtle motion */
+@keyframes cd-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cd-emblem-orbit {
+  transform-origin: 50% 50%;
+  animation: cd-orbit 28s linear infinite;
+}
+
+/* Refined page fade-in */
+@keyframes cd-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cd-reveal {
+  animation: cd-fade-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Precision Cloud Dynasty range slider (.xh-slider & .xh-slider-gold) */
+input[type="range"].xh-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(170, 183, 200, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].xh-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #315D91;
+  border: 2px solid #D9E0E8;
+  box-shadow: 0 0 0 1px rgba(49, 93, 145, 0.5);
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+input[type="range"].xh-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #C8A96B;
+  border-color: #F4F3EF;
+}
+
+input[type="range"].xh-slider-gold::-webkit-slider-thumb {
+  background: #C8A96B;
+  border: 2px solid #080F1D;
+  box-shadow: 0 0 0 1px rgba(200, 169, 107, 0.6);
+}
+
+input[type="range"].xh-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #315D91;
+  border: 2px solid #D9E0E8;
+}
+
+input[type="range"].xh-slider-gold::-moz-range-thumb {
+  background: #C8A96B;
+  border: 2px solid #080F1D;
+}
+
+/* Signature Eternal Ivory Light Realm */
+.cd-light-realm {
+  background: linear-gradient(160deg, #F4F3EF 0%, #E7EBF0 100%);
+  color: #080F1D;
+  border-radius: 16px;
+  border: 1px solid rgba(170, 183, 200, 0.45);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+/* Minimal scrollbar hide helper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle platinum scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030509;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(170, 183, 200, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 107, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cd-emblem-orbit {
+    animation: none;
+  }
+  .cd-reveal {
+    animation: none;
+  }
+  .cd-btn-metal::before {
+    transition: none;
+  }
+  .cd-glass {
+    transition: none;
+  }
+}

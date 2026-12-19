@@ -1,0 +1,6 @@
+{
+  "name": "1H to XH Business Architecture",
+  "description": "Interactive business model simulator exploring human capability synergy, compounding feedback loops, nonlinear growth equations, and closed-loop potential monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
